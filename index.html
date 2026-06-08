@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriFood - Tu nutrición inteligente</title>
+    <style>
+        /* Variables y Estilos Base */
+        :root {
+            --primary-color: #2E7D32;
+            --secondary-color: #4CAF50;
+            --accent-color: #81C784;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --bg-light: #f4f7f6;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* Navegación - ¡CORREGIDO EL ESPACIADO AQUÍ! */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Uso de Flexbox y Gap para separar correctamente los elementos */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem; /* Esta propiedad asegura la separación correcta */
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-nav {
+            background-color: transparent;
+            color: var(--primary-color) !important;
+            border: 2px solid var(--primary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-color);
+            color: var(--text-light) !important;
+        }
+
+        .btn-nav-solid {
+            background-color: var(--primary-color);
+            color: var(--text-light) !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-nav-solid:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.9) 0%, rgba(129, 199, 132, 0.8) 100%), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.5s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background-color: var(--text-light);
+            color: var(--primary-color);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Sección: Cómo Funciona */
+        .how-it-works {
+            padding: 5rem 5%;
+            background-color: var(--text-light);
+            text-align: center;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3rem auto 0;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step h3 {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        /* Características Interactivas */
+        .features {
+            padding: 6rem 5%;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 4rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            bottom: -10px;
+            left: 25%;
+            background-color: var(--secondary-color);
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: var(--text-light);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            z-index: -1;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            color: var(--text-light);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover h3, .card:hover p {
+            color: var(--text-light);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        /* Modal de Autenticación */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--text-light);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            position: relative;
+            transform: scale(0.8) translateY(-50px);
+            transition: var(--transition);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .modal-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .auth-form.active {
+            display: flex;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 3rem 5%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <header id="header">
+        <nav>
+            <a href="#" class="logo">🍃 NutriFood</a>
+            <div class="nav-links">
+                <a href="#como-funciona">Cómo Funciona</a>
+                <a href="#caracteristicas">Características</a>
+                <button class="btn-nav" onclick="openModal('login')">Iniciar Sesión</button>
+                <button class="btn-nav-solid" onclick="openModal('register')">Regístrate</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tu nutrición inteligente y personalizada</h1>
+            <p>NutriFood centraliza tu información nutricional. Planifica dietas, controla tus macros y organiza tus compras en un ecosistema digital adaptado a tus objetivos físicos reales.</p>
+            <button class="btn-main" onclick="openModal('register')">Comienza tu prueba gratuita</button>
+        </div>
+    </section>
+
+    <!-- Sección Cómo Funciona -->
+    <section id="como-funciona" class="how-it-works">
+        <h2 class="section-title">¿Cómo funciona NutriFood?</h2>
+        <div class="steps-container">
+            <div class="step fade-element">
+                <div class="step-number">1</div>
+                <h3>Ingresa tu Perfil</h3>
+                <p>Registra tu edad, peso, altura y objetivo (perder grasa, ganar masa o mantenimiento) para calcular tu tasa metabólica.</p>
+            </div>
+            <div class="step fade-element">
+                <div class="step-number">2</div>
+                <h3>Genera tu Menú</h3>
+                <p>El sistema consulta nuestra base de recetas y genera un menú semanal completamente personalizado cruzado con tu inventario.</p>
+            </div>
+            <div class="step fade-element">
+                <div class="step-number">3</div>
+                <h3>Lista de Compras</h3>
+                <p>Obtén una lista de compras optimizada lista para exportar, evitando gastar en productos que ya tienes en casa.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Características Completas -->
+    <section id="caracteristicas" class="features">
+        <h2 class="section-title">Herramientas Avanzadas</h2>
+        <div class="grid-features">
+            <div class="card fade-element">
+                <div class="card-icon">🥗</div>
+                <h3>Planes Personalizados</h3>
+                <p>Nuestro algoritmo calcula tus requerimientos de macronutrientes basados en tu perfil biométrico y genera menús prácticos.</p>
+            </div>
+            <div class="card fade-element">
+                <div class="card-icon">🛒</div>
+                <h3>Despensa Inteligente</h3>
+                <p>Generamos tu lista de compras descontando los insumos que ya tienes en casa para optimizar tu presupuesto mensual.</p>
+            </div>
+            <div class="card fade-element">
+                <div class="card-icon">📸</div>
+                <h3>Escáner con IA</h3>
+                <p>Toma una foto a tu plato de comida para que la inteligencia artificial estime los macronutrientes automáticamente.</p>
+            </div>
+            <div class="card fade-element">
+                <div class="card-icon">⌚</div>
+                <h3>Conexión Wearables</h3>
+                <p>Sincroniza la app con Apple Health o Google Fit para que tus calorías quemadas se ajusten en tiempo real en tu plan.</p>
+            </div>
+            <div class="card fade-element">
+                <div class="card-icon">🍲</div>
+                <h3>Recetas con Sobras</h3>
+                <p>Ingresa los ingredientes sueltos que te quedan en la despensa y la app te sugerirá una preparación rápida y deliciosa.</p>
+            </div>
+            <div class="card fade-element">
+                <div class="card-icon">📈</div>
+                <h3>Seguimiento y Logros</h3>
+                <p>Visualiza gráficos interactivos de tu evolución de peso y obtén insignias virtuales al mantener la constancia en tu dieta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Inicio de Sesión / Registro -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">✖</span>
+            
+            <div class="modal-tabs">
+                <div class="tab-btn active" id="tab-login" onclick="switchTab('login')">Iniciar Sesión</div>
+                <div class="tab-btn" id="tab-register" onclick="switchTab('register')">Registro</div>
+            </div>
+
+            <!-- Formulario Iniciar Sesión -->
+            <form class="auth-form active" id="form-login" onsubmit="event.preventDefault(); alert('Iniciando sesión...');">
+                <div class="input-group">
+                    <input type="email" placeholder="Correo electrónico" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn-submit">Ingresar</button>
+                <p style="text-align: center; font-size: 0.9rem; margin-top: 10px;">
+                    <a href="#" style="color: var(--primary-color); text-decoration: none;">¿Olvidaste tu contraseña?</a>
+                </p>
+            </form>
+
+            <!-- Formulario Registro -->
+            <form class="auth-form" id="form-register" onsubmit="event.preventDefault(); alert('Cuenta creada exitosamente');">
+                <div class="input-group">
+                    <input type="text" placeholder="Nombre completo" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Correo electrónico" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Crea una contraseña" required>
+                </div>
+                <button type="submit" class="btn-submit">Crear Cuenta</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 EatTech - NutriFood. Todos los derechos reservados.</p>
+        <p style="margin-top: 10px;">Diseñado para organizar, simplificar y mejorar tus hábitos alimenticios.</p>
+    </footer>
+
+    <!-- Scripts de Interactividad -->
+    <script>
+        // Lógica del Modal (Pop-up de inicio de sesión)
+        const modal = document.getElementById('authModal');
+        const formLogin = document.getElementById('form-login');
+        const formRegister = document.getElementById('form-register');
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+
+        function openModal(type) {
+            modal.classList.add('active');
+            switchTab(type);
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        modal.addEventListener('click', function(e) {
+            if(e.target === modal) {
+                closeModal();
+            }
+        });
+
+        function switchTab(type) {
+            if(type === 'login') {
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+                formLogin.classList.add('active');
+                formRegister.classList.remove('active');
+            } else {
+                tabRegister.classList.add('active');
+                tabLogin.classList.remove('active');
+                formRegister.classList.add('active');
+                formLogin.classList.remove('active');
+            }
+        }
+
+        // Animaciones al hacer Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-element').forEach((element) => {
+            observer.observe(element);
+        });
+
+        // Efecto en el Header al hacer scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+                header.style.padding = '0.5rem 5%';
+            } else {
+                header.style.boxShadow = '0 2px 15px rgba(0,0,0,0.05)';
+                header.style.padding = '1rem 5%';
+            }
+        });
+    </script>
+</body>
+</html>
